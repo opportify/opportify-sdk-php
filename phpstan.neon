@@ -1,0 +1,18 @@
+parameters:
+    # Highest PHPStan level (10 is max). Only the hand-written wrapper in src/
+    # is analysed: lib/ holds the OpenAPI-generated clients, which are
+    # regenerated rather than edited.
+    level: 8
+    paths:
+        - src
+    tmpDir: .phpstan-cache
+    ignoreErrors:
+        # The generated batch methods type their first argument as the JSON
+        # request model, but at runtime they send any non-JSON body as-is.
+        # The wrapper relies on that to send multipart uploads.
+        -
+            identifier: argument.type
+            message: '#^Parameter \#1 \$batch_analyze_(emails|ips)_request of method OpenAPI\\Client\\Api\\(EmailInsightsApi|IPInsightsApi)::batchAnalyze(Emails|Ips)\(\) expects OpenAPI\\Client\\Model\\BatchAnalyze(Emails|Ips)Request, GuzzleHttp\\Psr7\\MultipartStream given\.$#'
+            paths:
+                - src/EmailInsights.php
+                - src/IpInsights.php

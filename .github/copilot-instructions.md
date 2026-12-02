@@ -12,7 +12,7 @@
 MIT licence and consumed directly by third-party developers. Every line of
 code that ships is part of the public interface of Opportify's developer ecosystem.
 
-**Tech stack:** PHP ≥ 8.1 · Composer · PHPUnit · Laravel Pint (code style)
+**Tech stack:** PHP ≥ 8.1 · Composer · PHPUnit · Laravel Pint (code style) · PHPStan (static analysis)
 
 **Key directories:**
 ```
@@ -98,8 +98,9 @@ cd ../opportify-sdk-php.worktrees/<short-name>
 composer install
 
 # 4. Make changes, then run checks before pushing
-vendor/bin/phpunit     # PHPUnit
-./vendor/bin/pint      # code style
+composer test          # PHPUnit
+composer fix           # fix code style (Pint)
+composer phpstan       # static analysis
 
 # 5. Push and open a PR
 git push -u origin <type>/<short-description>
@@ -116,10 +117,16 @@ git branch -d <type>/<short-description>
 
 ```bash
 # Run tests
-vendor/bin/phpunit
+composer test
+
+# Coverage of src/ (needs PCOV or Xdebug; CI requires at least 80% of lines)
+composer test:coverage
+
+# Static analysis (PHPStan level 8 on src/)
+composer phpstan
 
 # Check code style
-./vendor/bin/pint --test
+composer lint
 
 # Confirm no secrets are staged
 git diff --cached | grep -iE "(api_key|secret|password|token)" && echo "STOP - remove secrets" || echo "OK"

@@ -20,7 +20,7 @@ class FraudProtectionApiTest extends TestCase
 
     private function createMockConfig(): Configuration
     {
-        $mockConfig = Mockery::mock(Configuration::class);
+        $mockConfig = m::mock(Configuration::class);
         $mockConfig->shouldReceive('getApiKeyWithPrefix')->andReturn('fake_api_key');
         $mockConfig->shouldReceive('getHost')->andReturn('https://api.opportify.ai/intel/v1');
         $mockConfig->shouldReceive('getUserAgent')->andReturn('MockUserAgent');
@@ -58,7 +58,7 @@ class FraudProtectionApiTest extends TestCase
 
         $mockResponse = new Response(200, ['Content-Type' => 'application/json'], $mockResponseData);
 
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andReturn($mockResponse);
@@ -88,7 +88,7 @@ class FraudProtectionApiTest extends TestCase
             new Response(400, [], json_encode(['errorCode' => 'INVALID_INPUT', 'errorMessage' => 'Missing required field']))
         );
 
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andThrow($mockException);
@@ -111,7 +111,7 @@ class FraudProtectionApiTest extends TestCase
             new Response(403, [], json_encode(['errorCode' => 'INVALID_TOKEN', 'errorMessage' => 'Invalid API Key']))
         );
 
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andThrow($mockException);
@@ -134,7 +134,7 @@ class FraudProtectionApiTest extends TestCase
             new Response(500, [], json_encode(['errorCode' => 'SERVER_ERROR', 'errorMessage' => 'Internal Server Error']))
         );
 
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andThrow($mockException);

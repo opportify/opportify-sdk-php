@@ -18,7 +18,7 @@ class FraudProtectionTest extends TestCase
         $fp = new FraudProtection('fake_api_key');
         $fp->setHost('https://new-api.opportify.ai');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $property = $reflection->getProperty('host');
         $property->setAccessible(true);
 
@@ -30,7 +30,7 @@ class FraudProtectionTest extends TestCase
         $fp = new FraudProtection('fake_api_key');
         $fp->setVersion('v2');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $property = $reflection->getProperty('version');
         $property->setAccessible(true);
 
@@ -42,7 +42,7 @@ class FraudProtectionTest extends TestCase
         $fp = new FraudProtection('fake_api_key');
         $fp->setPrefix('new-prefix');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $property = $reflection->getProperty('prefix');
         $property->setAccessible(true);
 
@@ -54,7 +54,7 @@ class FraudProtectionTest extends TestCase
         $fp = new FraudProtection('fake_api_key');
         $fp->setDebugMode(true);
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $property = $reflection->getProperty('debugMode');
         $property->setAccessible(true);
 
@@ -74,10 +74,10 @@ class FraudProtectionTest extends TestCase
             'meta' => (object) ['requestId' => 'req_abc123'],
         ];
 
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn($mockResponseData);
 
-        $mockApiInstance = Mockery::mock(FraudProtectionApi::class);
+        $mockApiInstance = m::mock(FraudProtectionApi::class);
         $mockApiInstance->shouldReceive('analyzeFraud')
             ->once()
             ->andReturn($mockResponse);
@@ -100,7 +100,7 @@ class FraudProtectionTest extends TestCase
 
     public function test_analyze_throws_exception_on_403()
     {
-        $mockApiInstance = Mockery::mock(FraudProtectionApi::class);
+        $mockApiInstance = m::mock(FraudProtectionApi::class);
         $mockApiInstance->shouldReceive('analyzeFraud')
             ->once()
             ->andThrow(new ApiException(
@@ -119,7 +119,7 @@ class FraudProtectionTest extends TestCase
 
     public function test_analyze_throws_exception_on_500()
     {
-        $mockApiInstance = Mockery::mock(FraudProtectionApi::class);
+        $mockApiInstance = m::mock(FraudProtectionApi::class);
         $mockApiInstance->shouldReceive('analyzeFraud')
             ->once()
             ->andThrow(new ApiException('[500] Internal Server Error', 500));
@@ -150,7 +150,7 @@ class FraudProtectionTest extends TestCase
             'last_name' => 'Doe',
         ];
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [$input]);
@@ -168,7 +168,7 @@ class FraudProtectionTest extends TestCase
             'lastName' => 'Doe',
         ];
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [$input]);
@@ -188,7 +188,7 @@ class FraudProtectionTest extends TestCase
             'form_data' => ['field1' => 'value1', 'field2' => 'value2'],
         ];
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [$input]);
@@ -201,10 +201,10 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('form_data must be provided as an array');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $method->invokeArgs($fp, [['form_data' => 'not-an-array']]);
@@ -214,7 +214,7 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [['email' => 'user@example.com']]);
@@ -226,10 +226,10 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('At least one of email or user_ip is required.');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $method->invokeArgs($fp, [['first_name' => 'Jane']]);
@@ -239,7 +239,7 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [['email' => 'user@example.com']]);
@@ -252,7 +252,7 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [['user_ip' => '1.2.3.4']]);
@@ -265,10 +265,10 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('origin is required when opportify_token is provided.');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $method->invokeArgs($fp, [['email' => 'user@example.com', 'opportify_token' => 'tok_abc']]);
@@ -278,7 +278,7 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [[
@@ -295,7 +295,7 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [['email' => 'user@example.com', 'enable_ai' => true]]);
@@ -309,7 +309,7 @@ class FraudProtectionTest extends TestCase
     {
         $fp = new FraudProtection('fake_api_key');
 
-        $reflection = new \ReflectionClass($fp);
+        $reflection = new ReflectionClass($fp);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($fp, [['email' => 'user@example.com', 'enableAi' => true]]);

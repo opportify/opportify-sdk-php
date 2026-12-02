@@ -1,0 +1,93 @@
+name: Quality
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+
+permissions:
+    contents: read
+
+concurrency:
+    group: quality-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    lint:
+        name: Lint (Pint)
+        runs-on: ubuntu-24.04 # matches the PHPUnit workflow; setup-php targets 24.04 packages
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+              persist-credentials: false
+
+          - name: Set up PHP 8.3
+            uses: opportify/.github/.github/actions/setup-php@main
+            with:
+              php-version: "8.3"
+              extensions: xml, mbstring, curl
+              coverage: none
+              tools: composer
+
+          - name: Install dependencies
+            run: composer install --no-progress --prefer-dist --no-interaction
+
+          - name: Check code style
+            run: composer lint
+
+    phpstan:
+        name: Static analysis (PHPStan)
+        runs-on: ubuntu-24.04
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+              persist-credentials: false
+
+          - name: Set up PHP 8.3
+            uses: opportify/.github/.github/actions/setup-php@main
+            with:
+              php-version: "8.3"
+              extensions: xml, mbstring, curl
+              coverage: none
+              tools: composer
+
+          - name: Install dependencies
+            run: composer install --no-progress --prefer-dist --no-interaction
+
+          - name: Run PHPStan
+            run: composer phpstan -- --no-progress --error-format=github
+
+    coverage:
+        name: Coverage (PHP 8.3)
+        runs-on: ubuntu-24.04
+        env:
+            # Minimum line coverage of src/, in percent.
+            MIN_COVERAGE: "80"
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+              persist-credentials: false
+
+          - name: Set up PHP 8.3 with PCOV
+            uses: opportify/.github/.github/actions/setup-php@main
+            with:
+              php-version: "8.3"
+              # xml provides dom, simplexml and xmlwriter (PHPUnit and the Clover report)
+              extensions: xml, mbstring, curl
+              coverage: pcov
+              tools: composer
+
+          - name: Install dependencies
+            run: composer install --no-progress --prefer-dist --no-interaction
+
+          - name: Run PHPUnit with coverage
+            run: composer test:coverage -- --colors=never
+
+          - name: Check minimum line coverage
+            run: php .github/scripts/check-coverage.php coverage/clover.xml "${MIN_COVERAGE}"

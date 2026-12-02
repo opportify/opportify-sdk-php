@@ -14,7 +14,7 @@ class EmailInsights
 {
     private ApiConfiguration $config;
 
-    private ?EmailInsightsApi $apiInstance = null;
+    private EmailInsightsApi $apiInstance;
 
     private bool $debugMode = false;
 
@@ -90,6 +90,8 @@ class EmailInsights
 
     /**
      * Analyze the email with given parameters.
+     *
+     * @param  array<string, mixed>  $params
      *
      * @throws \Exception
      */
@@ -169,7 +171,7 @@ class EmailInsights
     /**
      * Submit a batch of emails for analysis.
      *
-     * @param  array  $params  Parameters for the batch analysis
+     * @param  array<string, mixed>  $params  Parameters for the batch analysis
      * @param  string|null  $contentType  Optional content type (defaults to application/json)
      *
      * @throws \Exception
@@ -258,7 +260,7 @@ class EmailInsights
      * Submit a batch of emails for analysis using a file.
      *
      * @param  string  $filePath  Path to the file containing emails (CSV or text)
-     * @param  array  $options  Additional options like enableAi, enableAutoCorrection
+     * @param  array<string, mixed>  $options  Additional options like enableAi, enableAutoCorrection
      *
      * @throws \Exception
      */
@@ -284,6 +286,8 @@ class EmailInsights
 
     /**
      * Request a custom export for a completed email batch job.
+     *
+     * @param  array<string, mixed>  $payload
      *
      * @throws \Exception
      */
@@ -327,6 +331,9 @@ class EmailInsights
 
     /**
      * Normalize the request parameters.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
      */
     private function normalizeRequest(array $params): array
     {
@@ -345,6 +352,9 @@ class EmailInsights
 
     /**
      * Normalize the batch request parameters.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
      */
     private function normalizeBatchRequest(array $params): array
     {
@@ -376,6 +386,9 @@ class EmailInsights
 
     /**
      * Normalize export payload for batch exports.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
      */
     private function normalizeExportRequest(array $params): array
     {
@@ -405,6 +418,10 @@ class EmailInsights
         return $normalized;
     }
 
+    /**
+     * @param  array<string, mixed>  $params
+     * @param  list<string>  $keys
+     */
     private function hasAnyKey(array $params, array $keys): bool
     {
         foreach ($keys as $key) {
@@ -416,6 +433,10 @@ class EmailInsights
         return false;
     }
 
+    /**
+     * @param  array<string, mixed>  $params
+     * @param  list<string>  $keys
+     */
     private function resolveBoolean(array $params, array $keys, ?bool $default = null): ?bool
     {
         foreach ($keys as $key) {

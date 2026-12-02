@@ -24,7 +24,7 @@ class IpInsights
 
     private ApiConfiguration $config;
 
-    private ?IpInsightsApi $apiInstance = null;
+    private IpInsightsApi $apiInstance;
 
     private bool $debugMode = false;
 
@@ -98,6 +98,8 @@ class IpInsights
 
     /**
      * Analyzes the IP based on the provided parameters.
+     *
+     * @param  array<string, mixed>  $params
      *
      * @throws \Exception
      */
@@ -176,7 +178,7 @@ class IpInsights
     /**
      * Submit a batch of IPs for analysis.
      *
-     * @param  array  $params  Parameters for the batch analysis
+     * @param  array<string, mixed>  $params  Parameters for the batch analysis
      * @param  string|null  $contentType  Optional content type (defaults to application/json)
      *
      * @throws \Exception
@@ -256,7 +258,7 @@ class IpInsights
      * Submit a batch of IPs for analysis using a file.
      *
      * @param  string  $filePath  Path to the file containing IPs (CSV or text)
-     * @param  array  $options  Additional options like enableAi
+     * @param  array<string, mixed>  $options  Additional options like enableAi
      *
      * @throws \Exception
      */
@@ -282,6 +284,8 @@ class IpInsights
 
     /**
      * Request a custom export for a completed IP batch job.
+     *
+     * @param  array<string, mixed>  $payload
      *
      * @throws \Exception
      */
@@ -325,6 +329,9 @@ class IpInsights
 
     /**
      * Normalizes the request parameters.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
      */
     private function normalizeRequest(array $params): array
     {
@@ -344,6 +351,9 @@ class IpInsights
 
     /**
      * Normalizes the batch request parameters.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
      */
     private function normalizeBatchRequest(array $params): array
     {
@@ -370,6 +380,9 @@ class IpInsights
 
     /**
      * Normalize export payload for batch exports.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
      */
     private function normalizeExportRequest(array $params): array
     {
@@ -399,6 +412,10 @@ class IpInsights
         return $normalized;
     }
 
+    /**
+     * @param  array<string, mixed>  $params
+     * @param  list<string>  $keys
+     */
     private function hasAnyKey(array $params, array $keys): bool
     {
         foreach ($keys as $key) {
@@ -410,6 +427,10 @@ class IpInsights
         return false;
     }
 
+    /**
+     * @param  array<string, mixed>  $params
+     * @param  list<string>  $keys
+     */
     private function resolveBoolean(array $params, array $keys, ?bool $default = null): ?bool
     {
         foreach ($keys as $key) {

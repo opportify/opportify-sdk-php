@@ -29,7 +29,22 @@
     "require-dev": {
         "phpunit/phpunit": "^8.5.52 || ^9.6.33",
         "laravel/pint": "^1.0",
-        "mockery/mockery": "^1.6"
+        "mockery/mockery": "^1.6",
+        "phpstan/phpstan": "^2.1"
+    },
+    "scripts": {
+        "fix": "pint",
+        "lint": "pint --test",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-text --coverage-clover=coverage/clover.xml"
+    },
+    "scripts-descriptions": {
+        "fix": "Fix code style with Laravel Pint",
+        "lint": "Check code style with Laravel Pint",
+        "phpstan": "Run PHPStan static analysis on src/",
+        "test": "Run the PHPUnit test suite",
+        "test:coverage": "Run the test suite with line coverage of src/ (needs PCOV or Xdebug)"
     },
     "minimum-stability": "stable",
     "prefer-stable": true
