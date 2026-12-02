@@ -20,7 +20,7 @@ class IPInsightsApiTest extends TestCase
 
     private function createMockConfig()
     {
-        $mockConfig = Mockery::mock(Configuration::class);
+        $mockConfig = m::mock(Configuration::class);
         $mockConfig->shouldReceive('getApiKeyWithPrefix')->andReturn('fake_api_key');
         $mockConfig->shouldReceive('getHost')->andReturn('https://api.opportify.ai');
         $mockConfig->shouldReceive('getUserAgent')->andReturn('MockUserAgent');
@@ -76,7 +76,7 @@ class IPInsightsApiTest extends TestCase
         $mockResponse = new Response(200, ['Content-Type' => 'application/json'], $mockResponseData);
 
         // Mock the Guzzle HTTP client to return the response
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andReturn($mockResponse);
@@ -138,7 +138,7 @@ class IPInsightsApiTest extends TestCase
             new Response(400, [], json_encode(['errorCode' => 'INVALID_INPUT', 'errorMessage' => 'Invalid IP address format']))
         );
 
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andThrow($mockException);
@@ -161,7 +161,7 @@ class IPInsightsApiTest extends TestCase
             new Response(403, [], json_encode(['errorCode' => 'INVALID_TOKEN', 'errorMessage' => 'Invalid API Key']))
         );
 
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andThrow($mockException);
@@ -184,7 +184,7 @@ class IPInsightsApiTest extends TestCase
             new Response(500, [], json_encode(['errorCode' => 'SERVER_ERROR', 'errorMessage' => 'Internal Server Error']))
         );
 
-        $mockClient = Mockery::mock(Client::class);
+        $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('send')
             ->once()
             ->andThrow($mockException);

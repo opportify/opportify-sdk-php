@@ -11,7 +11,7 @@ class FraudProtection
 {
     private ApiConfiguration $config;
 
-    private ?FraudProtectionApiClient $apiInstance = null;
+    private FraudProtectionApiClient $apiInstance;
 
     private bool $debugMode = false;
 
@@ -91,19 +91,19 @@ class FraudProtection
      * email, IP, content, session, velocity, and geographic cross-referencing
      * signals in a single HTTP call.
      *
-     * @param  array  $params  Submission fields to analyze. Supported keys:
-     *                         - email (string)
-     *                         - phone1, phone2 (string)
-     *                         - user_ip / userIp (string)
-     *                         - first_name / firstName, last_name / lastName, full_name / fullName (string)
-     *                         - username, company_name / companyName, website (string)
-     *                         - subject, message (string)
-     *                         - address1, address2, city, region, country, postal_code / postalCode (string)
-     *                         - origin (string)
-     *                         - submission_type / submissionType (string)
-     *                         - form_data / formData (array)
-     *                         - opportify_token / opportifyToken (string)
-     *                         - opportify_form_uuid / opportifyFormUUID (string)
+     * @param  array<string, mixed>  $params  Submission fields to analyze. Supported keys:
+     *                                        - email (string)
+     *                                        - phone1, phone2 (string)
+     *                                        - user_ip / userIp (string)
+     *                                        - first_name / firstName, last_name / lastName, full_name / fullName (string)
+     *                                        - username, company_name / companyName, website (string)
+     *                                        - subject, message (string)
+     *                                        - address1, address2, city, region, country, postal_code / postalCode (string)
+     *                                        - origin (string)
+     *                                        - submission_type / submissionType (string)
+     *                                        - form_data / formData (array)
+     *                                        - opportify_token / opportifyToken (string)
+     *                                        - opportify_form_uuid / opportifyFormUUID (string)
      *
      * @throws \Exception
      */
@@ -182,6 +182,9 @@ class FraudProtection
     /**
      * Normalize request params: support both snake_case and camelCase keys,
      * apply defaults, and validate required constraints.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
      */
     private function normalizeRequest(array $params): array
     {

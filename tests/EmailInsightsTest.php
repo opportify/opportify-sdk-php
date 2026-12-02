@@ -2,8 +2,10 @@
 
 use Mockery as m;
 use OpenAPI\Client\Api\EmailInsightsApi;
+use OpenAPI\Client\ApiException;
 use OpenAPI\Client\Model\ExportRequest;
 use Opportify\Sdk\EmailInsights;
+use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\TestCase;
 
 class EmailInsightsTest extends TestCase
@@ -18,7 +20,7 @@ class EmailInsightsTest extends TestCase
         $emailInsights = new EmailInsights('fake_api_key');
         $emailInsights->setHost('https://new-api.opportify.ai');
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $property = $reflection->getProperty('host');
         $property->setAccessible(true);
 
@@ -30,7 +32,7 @@ class EmailInsightsTest extends TestCase
         $emailInsights = new EmailInsights('fake_api_key');
         $emailInsights->setVersion('v2');
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $property = $reflection->getProperty('version');
         $property->setAccessible(true);
 
@@ -42,7 +44,7 @@ class EmailInsightsTest extends TestCase
         $emailInsights = new EmailInsights('fake_api_key');
         $emailInsights->setPrefix('new-prefix');
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $property = $reflection->getProperty('prefix');
         $property->setAccessible(true);
 
@@ -54,7 +56,7 @@ class EmailInsightsTest extends TestCase
         $emailInsights = new EmailInsights('fake_api_key');
         $emailInsights->setDebugMode(true);
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $property = $reflection->getProperty('debugMode');
         $property->setAccessible(true);
 
@@ -78,7 +80,7 @@ class EmailInsightsTest extends TestCase
             'enable_domain_enrichment' => true,
         ];
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($emailInsights, [$input]);
@@ -104,7 +106,7 @@ class EmailInsightsTest extends TestCase
             'enable_domain_enrichment' => false,
         ];
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $method = $reflection->getMethod('normalizeRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($emailInsights, [$input]);
@@ -136,11 +138,11 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('analyzeEmail')
             ->once()
             ->andReturn($mockResponse);
@@ -163,10 +165,10 @@ class EmailInsightsTest extends TestCase
 
     public function test_throws_exception_when_analyze_fails()
     {
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('analyzeEmail')
             ->once()
-            ->andThrow(new \OpenAPI\Client\ApiException(
+            ->andThrow(new ApiException(
                 '[403] Client error: `POST https://api.opportify.ai/insights/v1/email/analyze` resulted in a `403 Forbidden` response: {"errorCode": "INVALID_TOKEN", "errorMessage": "The token provided is either invalid, expired, or missing"}',
                 403
             ));
@@ -174,12 +176,12 @@ class EmailInsightsTest extends TestCase
         $emailInsights = new EmailInsights('invalid_api_key');
 
         // Inject mock using Reflection
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $property = $reflection->getProperty('apiInstance');
         $property->setAccessible(true);
         $property->setValue($emailInsights, $mockApiInstance);
 
-        $this->expectException(\OpenAPI\Client\ApiException::class);
+        $this->expectException(ApiException::class);
         $this->expectExceptionMessage('[403]');
         $this->expectExceptionMessage('INVALID_TOKEN');
 
@@ -206,7 +208,7 @@ class EmailInsightsTest extends TestCase
             'enable_auto_correction' => false,
         ];
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $method = $reflection->getMethod('normalizeBatchRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($emailInsights, [$input]);
@@ -223,11 +225,11 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
             ->andReturn($mockResponse);
@@ -256,14 +258,14 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance - now expects MultipartStream instead of array
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
-            ->with(Mockery::type('\GuzzleHttp\Psr7\MultipartStream'), 'multipart/form-data')
+            ->with(m::type('\GuzzleHttp\Psr7\MultipartStream'), 'multipart/form-data')
             ->andReturn($mockResponse);
 
         // Create a temporary file for testing
@@ -291,7 +293,7 @@ class EmailInsightsTest extends TestCase
     {
         $emailInsights = new EmailInsights('fake_api_key');
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('File parameter is required and must be a valid file path');
 
         $emailInsights->batchAnalyze([
@@ -303,7 +305,7 @@ class EmailInsightsTest extends TestCase
     {
         $emailInsights = new EmailInsights('fake_api_key');
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('File parameter is required and must be a valid file path');
 
         $emailInsights->batchAnalyze([
@@ -323,7 +325,7 @@ class EmailInsightsTest extends TestCase
         // Test with a path that's guaranteed to fail (null byte is invalid in filenames)
         $invalidPath = "invalid\0path.csv";
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('File parameter is required and must be a valid file path');
 
         $emailInsights->batchAnalyze([
@@ -341,14 +343,14 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
-            ->with(Mockery::type('\GuzzleHttp\Psr7\MultipartStream'), 'multipart/form-data')
+            ->with(m::type('\GuzzleHttp\Psr7\MultipartStream'), 'multipart/form-data')
             ->andReturn($mockResponse);
 
         // Create a temporary file for testing
@@ -382,14 +384,14 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
-            ->with(Mockery::type('string'), 'text/plain')
+            ->with(m::type('string'), 'text/plain')
             ->andReturn($mockResponse);
 
         // Inject the mock API instance via constructor
@@ -414,11 +416,11 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
             ->andReturn($mockResponse);
@@ -451,11 +453,11 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('getEmailBatchStatus')
             ->once()
             ->with('job-123456')
@@ -480,17 +482,17 @@ class EmailInsightsTest extends TestCase
             'status' => 'QUEUED',
         ];
 
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('createEmailBatchExport')
             ->once()
-            ->with('job-123', Mockery::on(function ($request) {
-                \PHPUnit\Framework\Assert::assertInstanceOf(ExportRequest::class, $request);
-                \PHPUnit\Framework\Assert::assertEquals('json', $request->getExportType());
-                \PHPUnit\Framework\Assert::assertEquals(['emailAddress', 'riskReport.score'], $request->getColumns());
-                \PHPUnit\Framework\Assert::assertEquals(['isDeliverable' => 'yes'], $request->getFilters());
+            ->with('job-123', m::on(function ($request) {
+                Assert::assertInstanceOf(ExportRequest::class, $request);
+                Assert::assertEquals('json', $request->getExportType());
+                Assert::assertEquals(['emailAddress', 'riskReport.score'], $request->getColumns());
+                Assert::assertEquals(['isDeliverable' => 'yes'], $request->getFilters());
 
                 return true;
             }))
@@ -515,10 +517,10 @@ class EmailInsightsTest extends TestCase
             'status' => 'PROCESSING',
         ];
 
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('createEmailBatchExport')
             ->once()
             ->with('job-456', null)
@@ -534,9 +536,9 @@ class EmailInsightsTest extends TestCase
 
     public function test_create_batch_export_validates_job_id()
     {
-        $emailInsights = new EmailInsights('fake_api_key', Mockery::mock(EmailInsightsApi::class));
+        $emailInsights = new EmailInsights('fake_api_key', m::mock(EmailInsightsApi::class));
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Job ID cannot be empty when creating an export.');
 
         $emailInsights->createBatchExport('   ');
@@ -544,9 +546,9 @@ class EmailInsightsTest extends TestCase
 
     public function test_create_batch_export_validates_columns_type()
     {
-        $emailInsights = new EmailInsights('fake_api_key', Mockery::mock(EmailInsightsApi::class));
+        $emailInsights = new EmailInsights('fake_api_key', m::mock(EmailInsightsApi::class));
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Columns must be provided as an array.');
 
         $emailInsights->createBatchExport('job-101', [
@@ -556,9 +558,9 @@ class EmailInsightsTest extends TestCase
 
     public function test_create_batch_export_validates_filters_type()
     {
-        $emailInsights = new EmailInsights('fake_api_key', Mockery::mock(EmailInsightsApi::class));
+        $emailInsights = new EmailInsights('fake_api_key', m::mock(EmailInsightsApi::class));
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Filters must be provided as an array.');
 
         $emailInsights->createBatchExport('job-101', [
@@ -574,10 +576,10 @@ class EmailInsightsTest extends TestCase
             'downloadUrl' => 'https://example.com/download.csv',
         ];
 
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('getEmailBatchExportStatus')
             ->once()
             ->with('job-789', 'export-789')
@@ -594,9 +596,9 @@ class EmailInsightsTest extends TestCase
 
     public function test_get_batch_export_status_validates_identifiers()
     {
-        $emailInsights = new EmailInsights('fake_api_key', Mockery::mock(EmailInsightsApi::class));
+        $emailInsights = new EmailInsights('fake_api_key', m::mock(EmailInsightsApi::class));
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Job ID and export ID are required to fetch export status.');
 
         $emailInsights->getBatchExportStatus('job-001', '   ');
@@ -612,11 +614,11 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
             ->andReturn($mockResponse);
@@ -648,14 +650,14 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance - expects MultipartStream with name parameter
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
-            ->with(Mockery::type('\GuzzleHttp\Psr7\MultipartStream'), 'multipart/form-data')
+            ->with(m::type('\GuzzleHttp\Psr7\MultipartStream'), 'multipart/form-data')
             ->andReturn($mockResponse);
 
         // Create a temporary file for testing
@@ -695,11 +697,11 @@ class EmailInsightsTest extends TestCase
         ];
 
         // Create a mock for the API response that implements jsonSerialize()
-        $mockResponse = Mockery::mock();
+        $mockResponse = m::mock();
         $mockResponse->shouldReceive('jsonSerialize')->andReturn((object) $mockResponseData);
 
         // Mock the API instance should still receive batchAnalyzeEmails call once
-        $mockApiInstance = Mockery::mock(EmailInsightsApi::class);
+        $mockApiInstance = m::mock(EmailInsightsApi::class);
         $mockApiInstance->shouldReceive('batchAnalyzeEmails')
             ->once()
             ->andReturn($mockResponse);
@@ -739,7 +741,7 @@ class EmailInsightsTest extends TestCase
             'enable_auto_correction' => false,
         ];
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $method = $reflection->getMethod('normalizeBatchRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($emailInsights, [$input]);
@@ -763,7 +765,7 @@ class EmailInsightsTest extends TestCase
             'enable_auto_correction' => false,
         ];
 
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $method = $reflection->getMethod('normalizeBatchRequest');
         $method->setAccessible(true);
         $normalized = $method->invokeArgs($emailInsights, [$input]);
@@ -811,7 +813,7 @@ class EmailInsightsTest extends TestCase
         $emailInsights->setVersion($version);
 
         // Force refresh to rebuild apiInstance & finalUrl
-        $reflection = new \ReflectionClass($emailInsights);
+        $reflection = new ReflectionClass($emailInsights);
         $method = $reflection->getMethod('refreshApiInstance');
         $method->setAccessible(true);
         $method->invokeArgs($emailInsights, []);

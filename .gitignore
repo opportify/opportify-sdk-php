@@ -30,3 +30,6 @@ openapi-*.yml
 openapi-*.yaml
 *.openapi.yml
 *.openapi.yaml
+
+# PHPStan result cache
+.phpstan-cache/
