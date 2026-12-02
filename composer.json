@@ -1,6 +1,6 @@
 {
     "name": "opportify/opportify-sdk-php",
-    "description": "Opportify Insights PHP SDK",
+    "description": "Official Opportify SDK for PHP: Fraud Protection, Email Insights and IP Insights APIs for fraud prevention and security.",
     "type": "library",
     "keywords": [
         "php",
@@ -12,7 +12,16 @@
         "ip",
         "insights",
         "validation",
-        "verification"
+        "verification",
+        "security",
+        "cybersecurity",
+        "fraud-prevention",
+        "fraud-detection",
+        "bot-detection",
+        "risk-scoring",
+        "email-validation",
+        "email-verification",
+        "ip-intelligence"
     ],
     "license": "MIT",
     "autoload": {
