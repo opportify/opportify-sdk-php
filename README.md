@@ -8,6 +8,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Products](#products)
 - [Requirements](#requirements)
 - [Getting Started](#getting-started)
     - [Calling Email Insights](#calling-email-insights)
@@ -29,17 +30,9 @@
 
 ## Overview
 
-The **Opportify SDK** gives your PHP application access to the full Opportify platform:
+The **Opportify SDK** gives your PHP application access to the Opportify API. All products share a common API key and the same SDK installation.
 
-| Product | Purpose |
-|---------|---------|
-| **Email Insights** | Validate, enrich, and score email addresses |
-| **IP Insights** | Geolocate, enrich, and assess risk for IP addresses |
-| **Fraud Protection** | Analyze form submissions for fraud risk across email, IP, geo, session, and velocity signals |
-
-All products share a common API key and the same SDK installation.
-
-[Sign Up Free](https://www.opportify.ai)
+[Sign Up Free](https://www.opportify.ai/?utm_source=opportify-sdk-php&utm_medium=readme&utm_campaign=developer-ecosystem)
 
 ### Base URLs
 
@@ -47,6 +40,24 @@ All products share a common API key and the same SDK installation.
 |---------|----------|
 | Email & IP Insights | `https://api.opportify.ai/insights/v1/` |
 | Fraud Protection | `https://api.opportify.ai/intel/v1/` |
+
+## Products
+
+This SDK gives you access to three Opportify products with one API key.
+
+**Fraud Protection** gives one advisory risk score per submission, using email, IP, content, velocity and geographic signals together. Add the optional Opportify JS script (**Full Signal**) and behavioral signals join the same score. **Email Insights** and **IP Insights** are also available on their own when you only need one signal.
+
+| | Fraud Protection | Email Insights (standalone) | IP Insights (standalone) |
+|---|:---:|:---:|:---:|
+| One risk score per submission | ✅ | Email only | IP only |
+| Email analysis: deliverability, disposable and role addresses, SPF, DKIM and DMARC, domain | ✅ | ✅ | — |
+| IP analysis: VPN, proxy and Tor, geolocation, WHOIS, blocklists | ✅ | — | ✅ |
+| Content analysis, such as gibberish names | ✅ | — | — |
+| Velocity and geographic consistency checks | ✅ | — | — |
+| Behavioral signals with the optional JS script (Full Signal) | ✅ | — | — |
+| Batch analysis and exports | — | ✅ | ✅ |
+
+Fraud Protection returns the same email and IP analysis fields as Email Insights and IP Insights, alongside its overall score. Scores are advisory: you decide what to do with them. See [Fraud Protection](https://www.opportify.ai/products/fraud-protection?utm_source=opportify-sdk-php&utm_medium=readme&utm_campaign=developer-ecosystem), [Email Insights](https://www.opportify.ai/products/email-insights?utm_source=opportify-sdk-php&utm_medium=readme&utm_campaign=developer-ecosystem), [IP Insights](https://www.opportify.ai/products/ip-insights?utm_source=opportify-sdk-php&utm_medium=readme&utm_campaign=developer-ecosystem) and [pricing](https://www.opportify.ai/pricing?utm_source=opportify-sdk-php&utm_medium=readme&utm_campaign=developer-ecosystem).
 
 ## Requirements
 
@@ -312,10 +323,10 @@ $ipInsights->setDebugMode(true);
 $fraudProtection->setDebugMode(true);
 ```
 
-You can also override the host, API prefix, or version for testing against staging environments:
+You can also override the host, API prefix, or version, for example to test against a mock server or a proxy you run. Replace `https://api.example.com` with your own address:
 
 ```php
-$fraudProtection->setHost('https://staging.api.opportify.ai');
+$fraudProtection->setHost('https://api.example.com');
 $fraudProtection->setVersion('v2');
 $fraudProtection->setPrefix('intel');
 ```
