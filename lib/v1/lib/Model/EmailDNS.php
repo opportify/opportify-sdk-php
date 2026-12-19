@@ -28,7 +28,7 @@ class EmailDNS implements \JsonSerializable, ArrayAccess, ModelInterface
         'spf_valid' => 'bool',
         'dkim_configured' => 'bool',
         'dmarc_valid' => 'bool',
-        'mx_relay' => 'string',
+        'mx_relay' => 'bool',
         'mx_relay_category' => 'string',
     ];
 
@@ -407,7 +407,7 @@ class EmailDNS implements \JsonSerializable, ArrayAccess, ModelInterface
     /**
      * Gets mx_relay
      *
-     * @return string
+     * @return bool
      */
     public function getMxRelay()
     {
@@ -417,7 +417,7 @@ class EmailDNS implements \JsonSerializable, ArrayAccess, ModelInterface
     /**
      * Sets mx_relay
      *
-     * @param  string  $mx_relay  Primary MX relay hostname identified during analysis. Default: empty string. Example: \"mx1.example.com\".
+     * @param  bool  $mx_relay  Indicates whether the domain's MX records point to a known mail relay service. The relay type is in `mxRelayCategory`. Default: false. Example: true.
      * @return self
      */
     public function setMxRelay($mx_relay)
@@ -443,7 +443,7 @@ class EmailDNS implements \JsonSerializable, ArrayAccess, ModelInterface
     /**
      * Sets mx_relay_category
      *
-     * @param  string  $mx_relay_category  Categorization of the MX relay (provider slug or classification when available). Default: empty string. Example: \"google\".
+     * @param  string  $mx_relay_category  Category of the mail relay service. Empty string when `mxRelay` is false or the category is not known. Allowed values: `security-gateway`, `alias-forwarder`, `transactional-relay`, `cloud-routing`, or an empty string. Default: empty string. Example: \"security-gateway\".
      * @return self
      */
     public function setMxRelayCategory($mx_relay_category)
