@@ -38,6 +38,11 @@ jobs:
           - name: Validate composer.json and composer.lock
             run: composer validate --strict
 
+          # Pint has its own job (quality.yml). Its last release for PHP 8.1 has a security
+          # advisory, so Composer refuses to install it there.
+          - name: Leave out Pint
+            run: composer remove --dev --no-update laravel/pint
+
           - name: Install dependencies
             run: composer install --no-progress --prefer-dist --optimize-autoloader
 
